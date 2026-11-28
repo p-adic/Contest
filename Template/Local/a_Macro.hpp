@@ -41,7 +41,6 @@
 #define DERR_A( I , N , A ) if( exec_mode == sample_check_mode || exec_mode == experiment_mode || exec_mode == small_test_mode || exec_mode == random_test_mode ){ DERR_A1; } else { DERR_A2; }
 #define TLE( CONDITION ) assert( CONDITION )
 #define MLE( CONDITION ) assert( CONDITION )
-#define OLE( CONDITION ) assert( CONDITION )
 
 #define DEXPR( LL , BOUND , VALUE1 , VALUE2 ) CEXPR( LL , BOUND , VALUE2 )
 
@@ -52,6 +51,11 @@
 #ifdef REACTIVE
   #define LOCAL( ... ) __VA_ARGS__
   #define RSET( A , ... ) A = __VA_ARGS__; WHAT( A )
+  #define RCIN( LL , A , ... ) LL A; RSET( A , __VA_ARGS__ )
+  #define ENDL endl
+#else
+  #define ENDL "\n"
+  #define OLE( CONDITION ) assert( CONDITION )
 #endif
 
 #ifdef USE_GETLINE

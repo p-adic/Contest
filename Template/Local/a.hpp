@@ -49,8 +49,6 @@ int exec_mode;
 #include "../../../Mathematics/Arithmetic/Iteration/a.hpp"
 #include "../../../Mathematics/Arithmetic/Sqrt/a.hpp"
 
-CEXPR( uint , P , 998244353 );
-
 #ifdef SAMPLE_CHECK
   static_assert( TO_CHAR( SAMPLE_CHECK )[0] != 'd'  );
   constexpr bool sample_check = true;

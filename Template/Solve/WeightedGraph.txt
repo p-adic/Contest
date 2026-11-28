@@ -1,5 +1,4 @@
   CIN( int , N , M );
-  // CIN( int , N ); int M = N - 1;
   using weight_type = ll;
   using path_type = Tuple<int,weight_type>;
   using edge_type = Tuple<int,int,weight_type>;
@@ -13,7 +12,8 @@
   // vector<vector<int>> e_inv( N ); // 有向グラフの逆辺
   // vector<weight_type> weight_enum( M );
   // CIN_AA( weight_type , 0 , N , 0 , N , weight );
-  // CEXPR( weight_type , infty , 1e18 ); vector weight( N , vector( N , infty ) ); FOR( i , 0 , N ){ weight[i][i] = 0; }
+  CEXPR( weight_type , infty , 1e18 );
+  // vector weight( N , vector( N , infty ) ); FOR( i , 0 , N ){ weight[i][i] = 0; }
   FOR( m , 0 , M ){
     auto& [u,v,w] = UVW[m]; --u; --v;
     // auto& [u,v] = UV[m]; auto& w = weight_enum[m];
@@ -61,10 +61,10 @@
 
   // /* ダイクストラ法 O(min(V^2+E,V+E log V)) */
   // /* Geometry/Graph/Algorithm/Dijkstra/ */
-  // Dijkstra dijk{ graph };
+  // Dijkstra dijk{ graph , infty };
   // // /* Algebra/Monoid/Semilattice/ */
   // // AbstractDijkstra dijk{ graph , MaxSemilattice<ll>{0} , infty };
-  // vector<decldecay_t(dijk.Infty())> d = dijk.GetDistance( 0 );
+  // vector<decldecay_t(infty)> d = dijk.GetDistance( 0 );
 
   // /* 素集合データ構造 O(V+Eα(V)) */
   // /* Geometry/Graph/Algorithm/UnionFindForest/ */
@@ -98,13 +98,17 @@
   //   a[q] = merge[i];
   // }
 
-
   // /* 最小全域森 O(Eα(V+log E)) */
   // /* Geometry/Graph/Algorithm/UnionFindForest/Kruscal/ */
+  // /* eの宣言をvector<vector<Tuple<int,weight_type,int>>> e(N);に変更して */
+  // /* eの有向化をe[max(u,v)] <<= {min(u,v),w,m};と定める。*/
   // /* chosen_edge_num={選択された辺の番号全体} */
   // /* cc_size=連結成分数 */
   // auto [chosen_edge_num,cc_size] = Kruscal( graph , UV );
+  // /* 重みの総和の場合 */
   // ll sum = 0; RUN( chosen_edge_num , m ){ sum += weight_enum[m]; }  
+  // // /* 重みの最大値の場合 */
+  // // ll sum = -1e18; RUN( chosen_edge_num , m ){ SetMax( sum , weight_enum[m] ); }  
 
   // /* ワーシャルフロイド法 O(V^3) */
   // /* Geometry/Graph/Algorithm/FloydWarshall/ */
@@ -118,78 +122,3 @@
   // bool revisitable = false;
   // vector<weight_type> d = hk.GetDistance( 0 , factor , revisitable );
 
-  // /* 重み付き木の深さ優先探索 O(V) */
-  // /* Geometry/Graph/Algorithm/DepthFirstSearch/Tree/Weighted/ */
-  // DepthFirstSearchOnWeightedTree dfst{ graph , AdditiveMonoid<ll>() , 0 };
-
-  // /* 木DP O(V) */
-  // /* Geometry/Graph/Algorithm/DepthFirstSearch/Tree/RootingDP/ */
-  // /* Geometry/Graph/Algorithm/DepthFirstSearch/Tree/RootingDP/Recursion/ */
-  // /* ノードiにU型の値A[i]が定まっておりその部分木和をdp[i]に格納する場合 */
-  // using U = ll;
-  // auto f = [&]( vector<U> u = {} , const int& i = 0 ){
-  //   U answer = A[i];
-  //   for( auto& x : u ){ answer += x; }
-  //   return answer;
-  // };
-  // auto dp = RootingDP( dfst , f );
-  // // auto val = RecursionRootingDP( graph , f , 0 );
-  // /* 辺mにU型の値A[m]が定まっており、ノードiの部分木和+(iが根?U{}:A[iの親への辺番号])を
-  //   dp[i]に格納する場合*/
-  // using U = ll;
-  // auto f = [&]( vector<U> u = {} , const int& i = 0 ){
-  //   U answer = i == root ? U{} : A[UV_inv[{i,dfst.Parent(i)}]];
-  //   for( auto& x : u ){ answer += x; }
-  //   return answer;
-  // };
-  // auto dp = RootingDP( dfst , f );
-  // /* ノードiにU型の値A[i]が定まっており型Uの非可換モノイド構造Mが与えられノード番号の全順序ordが定義されておりiの子ノードをわたるノード番号jのord昇順のMに関するdp[j]の総乗をA[i]に右から掛けたものをdp[i]に格納する場合 */
-  // using U = ll;
-  // auto f = [&]( vector<Pair<U,int>> u = {} , const int& i = 0 ){
-  //   U answer = A[i];
-  //   sort( u.begin() , u.end() , [&]( const pair<U,int>& u0 , const pair<U,int>& u1 ){ return ord( get<1>( u0 ) , get<1>( u1 ) ); } );
-  //   for( auto& [x,j] : u ){ answer = M.Product( move( answer ) , x ); }
-  //   return pair{ move( answer ) , i };
-  // };
-  // auto dp = RootingDP( dfst , f );
-  // // auto val = RecursionRootingDP( graph , f , 0 );
-  // /* f( i )にprodで右からiの子ノードjをわたるdp[j]を掛けた値をdp[i]に格納する場合 */
-  // using U = ll;
-  // auto f = [&]( const int& i ){ return A[i]; };
-  // auto prod = [&]( U u0 , U u1 , const int& i , const int& j ){
-  //   u0 *= u1;
-  //   return move( u0 );
-  // };
-  // auto val = BinaryRootingDP( graph , f , prod , 0 );
-
-  // /* 全方位木DP O(V) */
-  // /* Geometry/Graph/Algorithm/DepthFirstSearch/Tree/RootingDP/Rerooting/ */
-  // /*「パスの数」を求める場合 */
-  // AdditiveMonoid<int> monoid{};
-  // auto f = [&]( const int& u , const int& i ){ return u + 1; };
-  // auto g = [&]( cost int& u , const bool& is_child , const int& k , const int& j ){ return u; };
-  // auto dp = RerootingDP( dfst , monoid , f , g );
-  // /*「パスの長さの最大値」を求める場合 */
-  // MaxSemilattive<int> monoid{ -1 };
-  // auto f = [&]( const int& u , const int& i ){ return u + 1; };
-  // auto g = [&]( cost int& u , const bool& is_child , const int& k , const int& j ){ return u; };
-  // auto dp = RerootingDP( dfst , monoid , f , g );
-  // /* ノードiにU型の値A[i]が定まっており型Uの可換モノイド構造monoidが与えられiを根としてノードjの
-  //    子ノードkをわたって(iを根としてkが葉?A[k]:dp[i][k])の総和をdp[i][j]に格納する場合 */
-  // auto f = [&]( const U& u , const int& i ){ return u; };
-  // auto g = [&]( cost U& u , const bool& is_child , const int& k , const int& j ) { return dfst.IsLeaf( i , k ) ? A[k] : u; };
-  // auto dp = RerootingDP( dfst , monoid , f , g );
-  // /* ノードiにU型の値A[i]が定まっており型Uの可換モノイド構造monoidが与えられiを根として
-  //   (ノードjが葉?A[j]:jの子ノードkをわたるdp[i][k]の総和)をdp[i][j]に格納する場合は、
-  //   dp[i][i]=(size=1?A[i]:上のケースのdp[i][i])で処理可能 */
-  // /* 並び換え不変な関数h:U^{< omega} -> Uが与えられており
-  //    h(iを根とした時のjの子ノードkをわたるdp][i][k]たち)をdp[i][j]に格納する場合 */
-  // auto concate = [&]( vector<U> v0 ,  const vector<U>& v1 ){
-  //   RUN( v1 , u ){ v0 <<= u; }
-  //   return move( v0 );
-  // };
-  // vector<U> empty{}:
-  // AbstractMonoid monoid{ concat , empty };
-  // auto f = [&]( const vector<U>& v , const int& i ){ return vector<U>{ h( v ) }; };
-  // auto g = [&]( cost vector<U>& v , const bool& is_child , const int& k , const int& j ) -> const vector<U>& { return v; };
-  // auto dp = RerootingDP( dfst , monoid , f , g );

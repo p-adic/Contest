@@ -31,22 +31,26 @@
   // static HeapLeastDivisor ld{ val_limit };
   // // constexpr LeastDivisor<val_limit> ld{};
 
-  // /* ‘fˆö”•ª‰ğ O(pe:ãN/log N,ld:log N) */
-  // /* Arithmetic/Prime/Factrisation/ */
-  // auto [pf,e] = PrimeFactorisation( pe , N );
+  // /* ‘fˆö”•ª‰ğ O(ãN,pe:ãN/log N,ld:log N) */
+  // /* Arithmetic/Prime/Factorisation/ */
+  // auto [pf,e] = PrimeFactorisation( N );
+  // // auto [pf,e] = PrimeFactorisation( pe , N );
   // // auto [pf,e,q] = PrimePowerFactorisation( pe , N );
 
-  // /* –ñ”Œv” O(pe:ãN/log N,ld:log N) */
+  // /* –ñ”Œv” O(ãN,pe:ãN/log N,ld:log N) */
   // /* Arithmetic/Divisor/Count/ */
   // /* n <= 1e3 -> answer <= 32  */
   // /* n <= 1e4 -> answer <= 64  */
   // /* n <= 1e5 -> answer <= 128 */
   // /* n <= 1e6 -> answer <= 256 */
-  // int count = CountDivisor( pe , N );
+  // int count = CountDivisor( N );
+  // // int count = CountDivisor( pe , N );
 
   // /* –ñ”—ñ‹“ O(pe:ãN/log N,ld:d(N)=N^{log 2/log log N}) */
   // /* Arithmetic/Divisor/Enumeration/ */
-  // vector<int> div = EnumerateDivisor( pe , N ); Sort( div );
+  // auto div = EnumerateDivisor( N );
+  // // auto div = EnumerateDivisor( pe , N );
+  // // Sort( div );
   // // /* NˆÈ‰º‚ÌŠei‚É‘Î‚·‚éi‚Ì–ñ”—ñ‹“ */
   // // vector<vector<int>> div = TotalEnumerateDivisor( N ); // O(N log N)
 

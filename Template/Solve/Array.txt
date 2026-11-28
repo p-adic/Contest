@@ -45,6 +45,7 @@
   // // MinSemilattice<decldecay_t(X_pre[0])> G{ 1e9 }; // min‰‰ŽZ
 
   // auto& X_pre = A;
+  // // vector<U> X_pre = cast( A );
   // // vector<U> X_pre( N );
   // // FOR( i , 0 , N ){
   // //   X_pre[i] = A[i];

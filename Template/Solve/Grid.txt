@@ -82,17 +82,17 @@
   // /* 素集合データ構造 O((HW+Q)α(HW)) */
   // /* Geometry/Graph/Algorithm/UnionFindForest/ */
   // AbstractUnionFindForest uff{ graph , AdditiveGroup<int>() };
-  // // vector weight( H , vector<int>( W ) ); // 各連結成分のサイズを根の添え字に格納
+  // // vector merge( H , vector<int>( W ) ); // 各連結成分のサイズを根の添え字に格納
   // // FOR( h , 0 , H ){
   // //   FOR( w , 0 , W ){
   // //     auto r = uff.RootOfNode( {h,w} );
-  // //     weight[r[O]][r[I]]++;
+  // //     merge[r[O]][r[I]]++;
   // //   }
   // // }
-  // // ll weight2 = 0; // 連結成分サイズの2乗和を管理
+  // // ll merge2 = 0; // 連結成分サイズの2乗和を管理
   // // FOR( h , 0 , H ){
   // //   FOR( w , 0 , W ){
-  // //     weight2 += ll( weight[rh][rw] ) * weight[rh][rw];
+  // //     merge2 += ll( merge[rh][rw] ) * merge[rh][rw];
   // //   }
   // // }
   // // FOR( q , 0 , Q ){
@@ -100,11 +100,11 @@
   // //   auto ri = uff.RootOfNode( {h0,w0} );
   // //   auto rj = uff.RootOfNode( {h1,w1} );
   // //   if( ri != rj ){
-  // //     int wi = weight[ri[O]][ri[I]];
-  // //     int wj = weight[rj[O]][rj[I]];
+  // //     int wi = merge[ri[O]][ri[I]];
+  // //     int wj = merge[rj[O]][rj[I]];
   // //     uff.Graft( ri , rj );
-  // //     weight[ri[O]][ri[I]] = weight[rj[O]][rj[I]] = wi + wj;
-  // //     weight2 += 2 * ll( wi ) * wj;
+  // //     merge[ri[O]][ri[I]] = merge[rj[O]][rj[I]] = wi + wj;
+  // //     merge2 += 2 * ll( wi ) * wj;
   // //   }
   // // }
 
