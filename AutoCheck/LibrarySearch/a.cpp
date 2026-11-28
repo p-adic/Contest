@@ -281,12 +281,15 @@ AC( ExplicitExpressionDoubleSum )
   ASK_NUMBER(
              "商の総和の計算問題" ,
              "剰余の総和の計算問題" ,
+             "NのM分割a_1+...+a_M全体をわたるprod_j a_jの総和" ,
              "その他の総和の計算問題"
              );
   if( num == num_temp++ ){
     CALL_AC( ExplicitExpressionDoubleSumQuotient );
   } else if( num == num_temp++ ){
     CALL_AC( ExplicitExpressionDoubleSumResidue );
+  } else if( num == num_temp++ ){
+    CALL_AC( ExplicitExpressionProductSum );
   } else if( num == num_temp++ ){
     CALL_AC( ExplicitExpressionDoubleSumNonQuotient );
   }
@@ -339,6 +342,15 @@ AC( ExplicitExpressionDoubleSumResidue )
     CERR( "を検討しましょう。" );
     CERR( "\\Mathematics\\Combinatorial\\ResidueSum\\Parallel" );
   }
+}
+
+AC( ExplicitExpressionProductSum )
+{
+  CERR( "0を許す場合、NをN+Mに置き換えることで正に限ることにします。" );
+  CERR( "NのM分割a_1+...+a_Mをわたるprod_j a_Mの総和は" );
+  CERR( "「N個の区別できないボールを箱1～Mに1個以上ずつ入れて各箱から１個ずつ" );
+  CERR( "取り出す方法」" );
+  CERR( "の個数と等しいのでbinom(N+M-1,2M-1)です。" );
 }
 
 AC( ExplicitExpressionDoubleSumNonQuotient )
@@ -1316,10 +1328,10 @@ AC( MinimisationMovingCost )
              "１始点多中間点１終点コスト最小化（水の採取運搬）問題" ,
              "１始点多経由点多終点コスト最小化（スタンプラリー）問題" ,
              "多始点１終点コスト最小化（競争）問題" ,
+             "多始点多終点コスト最小化（最近点対）問題" ,
              "多始点多終点コスト最大値最小化（開被覆）問題" ,
              "多始点多終点組み分けコスト最小化（完全二部マッチング）問題" ,
              "多プレイヤーコスト総和最小化（最小費用流）問題" ,
-             "最近点問題（アフィン空間内の点群との距離の最小化問題）" ,
              "経路長mod Bが特定の値になるかの判定問題"
              );
   if( num == num_temp++ ){
@@ -1363,6 +1375,17 @@ AC( MinimisationMovingCost )
     CERR( "により１始点多終点コスト最小コスト化（迷路）問題に帰着されます。" );
     CALL_AC( MinimisationSolvingMaze );
   } else if( num == num_temp++ ){
+    ASK_YES_NO( "アフィン空間内の点群との距離の最小化問題ですか？" );
+    if( reply == "y" ){
+      CALL_AC( NearestNeighbour );
+    } else {
+      CERR( "重さ0の辺で結ばれる頂点を幅優先探索でまとめあげ、頂点数Vを非自明な重さの" );
+      CERR( "辺の本数+連結成分数に抑えておきます。" );
+      CERR( "O(V^3)が通りそうならば、ワーシャルフロイド法" );
+      CERR( "\\Mathematics\\Geometry\\Graph\\Algorithm\\FloydWarshall" );
+      CERR( "を検討しましょう。" );
+    }
+  } else if( num == num_temp++ ){
     CALL_AC( MinimisationCoveringSize );
   } else if( num == num_temp++ ){
     CERR( "数直線上の始点と終点の組み分けに関する距離の総和の最小化を考えます。" );
@@ -1376,8 +1399,6 @@ AC( MinimisationMovingCost )
     CERR( "- 各終点tjから容量Njコスト0の辺を持つ頂点Tを追加" );
     CERR( "とすることで得られる有無向グラフに対しPrimal-Dual法を適用しましょう。" );
     CERR( "\\Mathematics\\Geometry\\Graph\\Algorithm\\MinimumCostFlow" );
-  } else if( num == num_temp++ ){
-    CALL_AC( NearestNeighbour );
   } else if( num == num_temp++ ){
     CALL_AC( DecisionAccessibilityParity );
   }
@@ -2360,23 +2381,34 @@ AC( MaximisationArrayFunction )
   CERR( "何らかの処理をして得られる配列Bに対するF(B)の最大化問題を考えます。" );
   CERR( "最小化問題は-1倍すれば良いです。" );
   CERR( "" );
-  CERR( "AのサイズNが小さい場合、操作の全探策を検討しましょう。" );
-  CERR( "適宜累積和や階差数列に翻訳し直しましょう。" );
-  CERR( "" );
-  CERR( "操作可能な回数がNより小さい場合、操作されない成分が存在します。" );
-  CERR( "操作されない成分を決め打って最大化しましょう。" );
-  CERR( "" );
-  ASK_YES_NO( "Fは羃等的またはそれに近い性質を持つ半群構造||に関する総和ですか？" );
+  ASK_YES_NO( "AのサイズNは10オーダーですか？" );
   if( reply == "y" ){
-    CERR( "Fの終域Mの有限半順序半群構造(||,R)が" );
-    CERR( "(1) Fが半群構造||に関する総和関数である。" );
-    CERR( "(2) 半順序Rは<を含意しかつ<に関するMの最大元max(M)が" );
-    CERR( "     MのRに関する最大元でもある。" );
-    CERR( "(3) 任意のm,n in Mに対しm = m||nまたはm R (m||n)である。" );
-    CERR( "(4) (M,R)の最長昇鎖列長をLと置くと、Bの||に関する累積和が" );
-    CERR( "    Rに関して狭義単調増加するようにサイズLのBを構成できる" );
-    CERR( "を満たすならば、N>=Lの場合に求める<に関するF(B)の最大値が" );
-    CERR( "max(M)と一致します。従って後はN<Lの場合だけ考えれば良いです。" );
+    CERR( "適宜累積和や階差数列に翻訳し直し、操作の全探策を検討しましょう。" );
+  }
+  ASK_YES_NO( "操作回数上限LがNより小さいですか？" );
+  if( reply == "y" ){
+    CERR( "操作されない成分が存在するので、操作されない成分を決め打って最大化しましょう。" );
+  }
+  ASK_YES_NO( "F(B)は群演算*を用いて列(f_i(B_0,...,B_i) * g_i(B_{i+1}))_iと表されますか？" );
+  if( reply == "y" ){
+    CERR( "g_iたちが単射であれば、B_0を決め打つことで" );
+    CERR( "(1) F(B)_0を最大化するB_1を求める。" );
+    CERR( "(2) F(B)_1を最大化するB_2を求める。" );
+    CERR( ":" );
+    CERR( "の順でBを特定できます。B_0を全探策しましょう。" );
+  } else {
+    ASK_YES_NO( "Fは羃等的またはそれに近い性質を持つ半群構造||に関する総和ですか？" );
+    if( reply == "y" ){
+      CERR( "Fの終域Mの有限半順序半群構造(||,R)が" );
+      CERR( "(1) Fが半群構造||に関する総和関数である。" );
+      CERR( "(2) 半順序Rは<を含意しかつ<に関するMの最大元max(M)が" );
+      CERR( "     MのRに関する最大元でもある。" );
+      CERR( "(3) 任意のm,n in Mに対しm = m||nまたはm R (m||n)である。" );
+      CERR( "(4) (M,R)の最長昇鎖列長をLと置くと、Bの||に関する累積和が" );
+      CERR( "    Rに関して狭義単調増加するようにサイズLのBを構成できる" );
+      CERR( "を満たすならば、N>=Lの場合に求める<に関するF(B)の最大値が" );
+      CERR( "max(M)と一致します。従って後はN<Lの場合だけ考えれば良いです。" );
+    }
   }
   ASK_NUMBER(
              "部分列を取り出す操作" ,
@@ -3868,9 +3900,34 @@ AC( CountingPermutation )
              "与えられた配列の部分順列（部分列の並び換え）の数え上げ問題"
              );
   if( num == num_temp++ ){
-    CERR( "成分に属性があり、順列が属性に関する制約を持つ場合、まずは同属性の成分を" );
-    CERR( "同一視した場合の並べ方の総数を求め、次に並べ方を固定した場合の順列の" );
-    CERR( "個数を求める次元削減を検討しましょう。" );
+    ASK_NUMBER(
+               "[1,N]の同値関係に関する条件" ,
+               "辞書式順序に関する条件" ,
+               "巡回置換表示に関する条件"
+               );
+    if( num == num_temp++ ){
+      CERR( "まずは同値類の成分を同一視した場合の並べ方の総数を求め、" );
+      CERR( "次に並べ方を固定した場合の順列の個数を求める次元削減を検討しましょう。" );
+      ASK_YES_NO( "同値関係はNの約数Dに対するmod Dですか？" );
+      if( reply == "y" ){
+        CERR( "1,...,NをN/D個のDつ組に分解し、それらを並び換える方法を考えます。" );
+        CERR( "各組の最小成分を降順にn組決めた時、n+1組目は" );
+        CERR( "- 最小成分はn組目の最小成分未満" );
+        CERR( "- 残りは最小成分より大きいうちの既に選ばれたDn個を除いたものD-1個" );
+        CERR( "として選べます。" );
+      }
+    } else if( num == num_temp++ ){
+      if( reply == "y" ){
+        CERR( "k_i = {P_i,...,P_N}におけるP_iの序数" );
+        CERR( "と置くと、辞書順でP未満の順列の個数は" );
+        CERR( "sum_i (k_i - 1)(N - i)!" );
+        CERR( "です。" );
+      }
+    } else if( num == num_temp++ ){
+      CERR( "長さlのサイクルがk_l個（l=1,...,N）ある順列の個数は" );
+      CERR( "N!/prod_l (l!)^(k_l)(k_l!)個" );
+      CERR( "です。" );
+    }
     ASK_YES_NO( "Nが2羃に限られますか？" );
     if( reply == "y" ){
       CERR( "順列を順序付けに翻訳し、先頭N/2項と末尾N/2項の順序付けに帰着させる" );
@@ -3989,6 +4046,7 @@ AC( CountingGraph )
              "条件を満たす無向グラフの数え上げ問題" ,
              "条件を満たす有向グラフの数え上げ問題" ,
              "与えられた木の分割の数え上げ問題" ,
+             "与えられた木の重心の数え上げ問題" ,
              "与えられたグラフの部分グラフの数え上げ問題" ,
              "与えられたグラフの連結成分に関する数え上げ問題" ,
              "与えられたグラフの彩色の数え上げ"
@@ -4001,6 +4059,8 @@ AC( CountingGraph )
     CALL_AC( CountingDirectedGraph );
   } else if( num == num_temp++ ){
     CALL_AC( CountingPartitionOfTree );
+  } else if( num == num_temp++ ){
+    CALL_AC( CountingBarycentreOfTree );
   } else if( num == num_temp++ ){
     CALL_AC( CountingSubgraph );
   } else if( num == num_temp++ ){
@@ -4169,6 +4229,21 @@ AC( CountingPartitionOfTree )
   CERR( "「第i成分までで切った時のF(P)=vを満たすPの個数dp[i][v]」" );
   CERR( "を管理するi,vに関する動的計画法（O(N^2 v_max×fの計算量)）" );
   CERR( "を検討しましょう。" );
+}
+
+AC( CountingBarycentreOfTree )
+{
+  CERR( "頂点に重みがついた木を考えます。重みなしの場合は重み1とします。" );
+  CERR( "木の重心とは木の頂点cであって" );
+  CERR( "「どの辺c<->uもu側の重みの総和がc側の重みの総和以下となるもの」" );
+  CERR( "すなわち" );
+  CERR( "「どの辺c<->uもu側の重みの総和が全重みの総和の半分以下となるもの」" );
+  CERR( "のことです。これは辺の重みを1とした時の" );
+  CERR( "「sum_v d(c,v)*vの重みが最小となるもの」" );
+  CERR( "とも一致するのでその個数は少なくとも1個以上あり、正確には" );
+  CERR( "1 + (両側で重みの総和が等しい辺の本数)" );
+  CERR( "となります。従って木DPなどで各部分木の重さの総和を求めれば良いです。" );
+  CERR( "\\Mathematics\\Geometry\\Graph\\Algorithm\\DepthFirstSearch\\Tree\\RootingDP" );
 }
 
 AC( CountingPartitionOfGraph )
@@ -5461,7 +5536,8 @@ AC( Decision )
              "一致／同型性判定問題" ,
              "部分列判定問題",
              "表示可能性問題" ,
-             "大小比較問題"
+             "大小比較問題" ,
+             "最短経路経由／交叉問題"
              );
   if( num == num_temp++ ){
     CALL_AC( DecisionGame );
@@ -5485,6 +5561,8 @@ AC( Decision )
     CALL_AC( DecisionPresentability );
   } else if( num == num_temp++ ){
     CALL_AC( DecisionOrder );
+  } else if( num == num_temp++ ){
+    CALL_AC( DecisionFactoring );
   }
   if( num != 0 && num != 7 && num != 8 && num != 10 ){
     ASK_YES_NO( "何らかの値が閾値以上／以下という条件下で選択の可否を判定する問題ですか？" );
@@ -5534,10 +5612,16 @@ AC( DecisionGame )
 
 AC( DecisionContinuingGame )
 {
-  ASK_YES_NO( "先手しか可能でない遷移であって他のどの遷移へも経由できるものがありますか？" );
+  ASK_YES_NO( "先手しか可能でない最初の遷移であって他のどの遷移へも経由できるものがありますか？" );
   if( reply == "y" ){
     CERR( "strategy-stealing argumentで先手必勝判定をしましょう。" );
     CERR( "https://en.wikipedia.org/wiki/Strategy-stealing_argument" );
+  } else {
+    ASK_YES_NO( "先手が最初に特定の遷移しか選択できない非自明な初期局面がありますか？" );
+    if( reply == "y" ){
+      CERR( "その遷移後も初期状態に現れうる場合、" );
+      CERR( "実質先後入れ替えの考察になります。" );
+    }
   }
   ASK_YES_NO( "入力の個数（長さ）は一定ですか？" );
   if( reply == "y" ){
@@ -5596,20 +5680,22 @@ AC( DecisionContinuingGame )
   CERR( "まずは良い不変量を探し、不変量を変えないような応酬が可能な" );
   CERR( "操作を無視することで不変量の推移ゲームに帰着させましょう。" );
   ASK_NUMBER(
-             "状態がモノイドをなし状態に値を加算するゲーム" ,
+             "状態が非負整数値ベクトルをなし成分を減算するゲーム" ,
              "状態が無向グラフをなし未踏地に移動するゲーム" ,
              "その他のゲーム"
              );
   if( num == num_temp++ ){
-    CERR( "先手が何を選んでも続く後手の選択次第で２手の加算値総和を一定値Bの倍数に" );
+    CERR( "先手が何を選んでも続く後手の選択次第で２手の減算値総和を一定値Bの倍数に" );
     CERR( "保てるならば、mod Bでの値の非零性を不変量と見るミラー戦略" );
     CERR( "を検討しましょう。" );
+    CERR( "先手と後手で連続して同じ値だけ減算できない場合はBが偶数でB/2の減算が" );
+    CERR( "できる場合にコーナーがありえるので注意しましょう。" );
   } else if( num == num_temp++ ){
     CERR( "グラフのタイリングであって、各点ごとにそこから到達可能な同タイル内の点が" );
     CERR( "丁度１個であるものを探し、それによる二部マッチングで移動を決定する" );
     CERR( "ミラー戦略を検討しましょう。" );
   } else if( num == num_temp++ ){
-    CERR( "- ある成分を無視する同値関係" );
+    CERR( "- 特別な成分を無視する（他の成分だけ同一視する）同値関係" );
     CERR( "- 操作Aが、何らかの不変量を変えない操作Bで応酬できる場合、" );
     CERR( "  Aを無視する（Aでの移動先を同一視する）同値関係" );
     CERR( "などで状態をタイリングをし、各タイルの到達回数の偶奇を不変量として" );
@@ -5876,16 +5962,23 @@ AC( DecisionRewritingChoosability )
       CERR( "- 全体の変更+少数の変更への分解" );
       CERR( "- ２つの近い操作を組み合わせて少数の変更の実現" );
       CERR( "を検討しましょう。" );
+    } else {
+      CERR( "基数Mを固定し、文字に適切にM未満の非負整数を割り当てて、" );
+      CERR( "M進法で解釈した時に操作前後で何らかの不変量（偶奇やmod 3）" );
+      CERR( "が保たれるようにしましょう。先頭に来うる文字を0に割り当てると" );
+      CERR( "長さの情報がなければ数から成分が復元できない成分がことに注意しましょう。" );
     }
     ASK_YES_NO( "i成分目とi+1成分目の一方のみを変更する操作が高々１つですか？" );
     if( reply == "y" ){
       CERR( "iの小さい順にその操作を行うか否かを確定させていきましょう。" );
     }
   }
-  CERR( "" );
-  CERR( "配列／文字列の長さをNとし、" );
-  CERR( "dp[i] = i成分目までで打ち切った場合の可否を判定するために必要なデータ" );
-  CERR( "を管理する動的計画法を検討しましょう。" );
+  ASK_YES_NO( "操作は前の成分から順に処理することに制限できますか？" );
+  if( reply == "y" ){
+    CERR( "配列／文字列の長さをNとし、" );
+    CERR( "dp[i] = i成分目までで打ち切った場合の可否を判定するために必要なデータ" );
+    CERR( "を管理する動的計画法を検討しましょう。" );
+  }
 }
 
 AC( DecisionSatisfactoryChoosability )
@@ -6048,6 +6141,22 @@ AC( DecisionOrder )
     CERR( "と処理してX_0+restとY_0の比較をしましょう。" );
     CERR( "ただしYの総和が不変なので、rest*nがYの総和を超えた時点で" );
     CERR( "最終的なX_0+rest>Y_0が確定し、オーバーフローを避けられます。" );
+  }
+}
+
+AC( DecisionFactoring )
+{
+  CERR( "グラフの2頂点s,tの最短経路が" );
+  CERR( "- 頂点uを経由しうるかはd(s,u)+d(u,t)==d(s,t)" );
+  CERR( "- 重さwの辺u->vを経由しうるかはd(s,u)+w+d(u,t)==d(s,t)" );
+  CERR( "で判定できます。" );
+  ASK_YES_NO( "他の経路pとの交叉判定ですか？" );
+  if( reply == "y" ){
+    CERR( "- pの経由点uでの交叉は、uの経由時刻をTとして" );
+    CERR( "  d(s,u)+d(u,t)==d(s,t)かつd(s,u)==T" );
+    CERR( "- 重さwのpの経由辺u->vでの交叉は、uの経由時刻をTとして" );
+    CERR( "  d(s,u)+w+d(v,t)==d(s,t)かつmax(d(s,u),T)<=min(d(s,u),T)+w" );
+    CERR( "で判定できます。" );
   }
 }
 
@@ -6444,7 +6553,7 @@ AC( ConstructionTiling )
 
 AC( Deduction )
 {
-  CERR( "リアクティブ問題で質問をする際は" );
+  ASK_YES_NO( "[1,N]の部分列を質問しますか？" );
   CERR( "- 何らかの順序における極大元に触れる聞き方" );
   CERR( "- なるべく多くの数値に依存する情報に触れる聞き方" );
   CERR( "- N^2個の数値に対するO(N)回の質問では対角線に触れる聞き方" );
@@ -6452,6 +6561,13 @@ AC( Deduction )
   CERR( "  - 単調関数の最大／最小化問題や零点探索なら二分探索" );
   CERR( "  - 凸関数の最大／最小化問題なら三分探索" );
   CERR( "  - 順序集合の最大／最小要素計算ならトーナメントや勝ち抜き戦" );
+  if( reply == "y" ){
+    CERR( "- [1,N]上の同値関係とそれに関する条件が与えられる問題ならば、" );
+    CERR( "  - １つの同値類から部分列を選択" );
+    CERR( "  - 代表系から部分列を選択" );
+    CERR( "- 質問への回答が部分列の摂動に対しあまり変化しないならば、" );
+    CERR( "  部分列の１成分のみを取り替えて差分計算" );
+  }
   CERR( "を検討しましょう。" );
 }
 
