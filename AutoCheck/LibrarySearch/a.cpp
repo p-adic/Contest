@@ -1245,7 +1245,7 @@ AC( Maximisation )
              "グラフの経路に関する最大／最小化問題" ,
              "木に関する最大／最小化問題" ,
              "文字列／配列のマッチングに関する最大／最長化問題" ,
-             "分割に関する最大／最小化問題" ,
+             "分割／タイリング／彩色に関する最大／最小化問題" ,
              "確率／期待値の最大化問題" ,
              "必要操作回数／コストの最小化問題" ,
              "操作継続回数の最大化問題" ,
@@ -2822,7 +2822,8 @@ AC( MaximisationPartition )
   ASK_NUMBER(
              "配列Aの連続部分列への分割に関する最大／最小化問題" ,
              "集合の部分集合への分割に関する最大／最小化問題" ,
-             "木の部分木への分割に関する最大／最小化問題"
+             "木の部分木への分割に関する最大／最小化問題" ,
+             "グラフの彩色に関する最大／最小化問題"
              );
   if( num == num_temp++ ){
     CALL_AC( SortingArray );
@@ -2832,6 +2833,8 @@ AC( MaximisationPartition )
     CALL_AC( MinimisationPartitionOfSet );
   } else if( num == num_temp++ ){
     CALL_AC( MaximisationPartitionOfTree );
+  } else if( num == num_temp++ ){
+    CALL_AC( InterpretingColouringGraph );
   }
 }
 
@@ -2894,6 +2897,15 @@ AC( MaximisationPartitionOfTree )
   CALL_AC( FunctionOnTree );
   CERR( "「第i頂点までで切った時のF(P)たちの最大値dp[i]」" );
   CERR( "を管理するiに関する動的計画法（O(N^2×fの計算量)）" );
+  CERR( "を検討しましょう。" );
+}
+
+AC( InterpretingColouringGraph )
+{
+  CERR( "- 多重集合を頂点の重みに持つグラフの共通要素による辺彩色は" );
+  CERR( "  頂点と要素の間の二部マッチングに翻訳" );
+  CERR( "- 各頂点の次数がCであるグラフで各隣接辺が異なるようにC色に塗り分ける辺彩色は" );
+  CERR( "  C個の排他的な二部マッチングに翻訳" );
   CERR( "を検討しましょう。" );
 }
 
@@ -3124,7 +3136,8 @@ AC( MaximisationMinimum )
   ASK_NUMBER(
              "配列に成分ごとの操作を行った際の最大値の最小化" ,
              "集合上の関数の部分集合における最大値の最小化" ,
-             "操作群の操作コストの最大値の最小化"
+             "操作群の操作コストの最大値の最小化" ,
+             "変化する集合族の最大要素の最大／最小値取得"
              );
   if( num == num_temp++ ){
     CERR( "最大値の上界を固定して操作の可否を判定する二分探索により" );
@@ -3136,6 +3149,11 @@ AC( MaximisationMinimum )
   } else if( num == num_temp++ ){
     CERR( "羃等重みに関する最短経路問題に帰着させましょう。" );
     CALL_AC( MinimisationMovingCost );
+  } else if( num == num_temp++ ){
+    CERR( "集合族S_1,...,S_Nの最大要素s_1,...,s_Nの最小値mの計算は" );
+    CERR( "- 最初はs_1,...,s_N,mを愚直に計算" );
+    CERR( "- 各変化によって１つのs_iが変わるとき、それに合わせてmを更新" );
+    CERR( "という差分計算で処理しましょう。" );
   }
 }
 
@@ -3339,10 +3357,10 @@ AC( Counting )
                "グラフに関する数え上げ問題" ,
                "部分集合の数え上げ問題" ,
                "分割の数え上げ問題" ,
+               "タイリング／塗り分けの数え上げ問題" ,
                "写像の数え上げ問題" ,
                "戦略／操作方法の数え上げ問題" ,
                "経路の数え上げ問題" ,
-               "タイリング／塗り分けの数え上げ問題" ,
                "ヤング図形の数え上げ問題" ,
                "操作回数の計算問題"
                );
@@ -3365,13 +3383,13 @@ AC( Counting )
     } else if( num == num_temp++ ){
       CALL_AC( CountingPartition );
     } else if( num == num_temp++ ){
+      CALL_AC( CountingTiling );
+    } else if( num == num_temp++ ){
       CALL_AC( CountingMap );
     } else if( num == num_temp++ ){
       CALL_AC( CountingStrategy );
     } else if( num == num_temp++ ){
       CALL_AC( CountingPath );
-    } else if( num == num_temp++ ){
-      CALL_AC( CountingTiling );
     } else if( num == num_temp++ ){
       CALL_AC( CountingYoundDiagram );
     } else if( num == num_temp++ ){
@@ -4265,6 +4283,76 @@ AC( CountingPartitionOfGraph )
   }
 }
 
+AC( CountingTiling )
+{
+  ASK_NUMBER(
+             "グラフの辺を塗り分ける問題" ,
+             "隣接成分と異なる色で塗り分ける問題" ,
+             "連結部分集合に分割して隣接連結成分と異なる色で塗り分ける問題" ,
+             "与えられた図形で描画可能になるように塗り分ける問題" ,
+             "与えられた条件に従って塗り分け可能になるように図形で描画する問題"
+             );
+  if( num == num_temp++ ){
+    CALL_AC( InterpretingColouringGraph );
+  } else if( num == num_temp++ ){
+    CALL_AC( CountingColouringDistinct );
+  } else if( num == num_temp++ ){
+    CALL_AC( CountingColouringComponent );
+  } else if( num == num_temp++ ){
+    CALL_AC( CountingColouringDrawable );
+  } else if( num == num_temp++ ){
+    CALL_AC( CountingTilingPaintable );
+  }
+}
+
+AC( CountingColouringDistinct )
+{
+  CALL_AC( CountingColouring );
+  CERR( "- 群の作用による同一視があるならば、コーシー・フロベニウスの補題" );
+  CERR( "  https://ja.wikipedia.org/wiki/コーシー・フロベニウスの補題" );
+  CERR( "を検討しましょう。" );
+}
+
+AC( CountingColouring )
+{
+  CERR( "- 塗り分ける図形群の外周や頂点に位置する図形やの個数が少ないか" );
+  CERR( "  色の種類数が少ないならば、外周や頂点の図形群の塗り分けを固定することで" );
+  CERR( "  一廻り小さい図形群に対する数え上げとの関係式を導出し、" );
+  CERR( "  サイズに関する動的計画法" );
+}
+
+AC( CountingColouringComponent )
+{
+  CERR( "連結成分への分解を無視して好きな色で塗り分け、" );
+  CERR( "同じ色が隣接していたらそこを連結すれば良いです。" );
+  CERR( "従ってただの塗り分けの数え上げV^{色数}に帰着されます。" );
+}
+
+AC( CountingColouringDrawable )
+{
+  CERR( "描画可能性を簡単な条件に翻訳し、その条件を満たす塗り分けを" );
+  CERR( "数え上げましょう。" );
+  ASK_YES_NO( "重なりを許して図形を置く描画方法ですか？" );
+  if( reply == "y" ){
+    CALL_AC( DecisionDrawabilitySameSizeOverdrawn );
+  } else {
+    CALL_AC( DecisionDrawabilitySameSizeUnoverdrawn );
+  }
+}
+
+AC( CountingTilingPaintable )
+{
+  CERR( "塗り分けごとに図形の描画方法が一意に定まるならば、" );
+  CERR( "塗り分け方法の同値類として描画方法を数え上げをましょう。" );
+  CERR( "- 同値類の要素数が一定ならば単純な商" );
+  CERR( "- 群の作用による同一視があるならば、コーシー・フロベニウスの補題" );
+  CERR( "  https://ja.wikipedia.org/wiki/コーシー・フロベニウスの補題" );
+  CERR( "で商集合を計算しましょう。条件つきの塗り分けは" );
+  CERR( "- グリッドの部分集合のマスや辺の塗り分けは、左下から単純な2重ループ" );
+  CALL_AC( CountingColouring );
+  CERR( "を検討しましょう。" );
+}
+
 AC( CountingMap )
 {
   CERR( "第2種スターリング数をs(N,M)と表します。" );
@@ -4444,73 +4532,6 @@ AC( CountingPath )
     CERR( "-「pへの辺を持つ未探索点の個数」を表す配列" );
     CERR( "を管理し毎回後者を全探策することでO(|V|^2+|E|)で全ての点を探索できます。" );
   }
-}
-
-AC( CountingTiling )
-{
-  ASK_NUMBER(
-             "隣接成分と異なる色で塗り分ける問題" ,
-             "連結部分集合に分割して隣接連結成分と異なる色で塗り分ける問題" ,
-             "与えられた図形で描画可能になるように塗り分ける問題" ,
-             "与えられた条件に従って塗り分け可能になるように図形で描画する問題"
-             );
-  if( num == num_temp++ ){
-    CALL_AC( CountingColouringDistinct );
-  } else if( num == num_temp++ ){
-    CALL_AC( CountingColouringComponent );
-  } else if( num == num_temp++ ){
-    CALL_AC( CountingColouringDrawable );
-  } else if( num == num_temp++ ){
-    CALL_AC( CountingTilingPaintable );
-  }
-}
-
-AC( CountingColouringDistinct )
-{
-  CALL_AC( CountingColouring );
-  CERR( "- 群の作用による同一視があるならば、コーシー・フロベニウスの補題" );
-  CERR( "  https://ja.wikipedia.org/wiki/コーシー・フロベニウスの補題" );
-  CERR( "を検討しましょう。" );
-}
-
-AC( CountingColouring )
-{
-  CERR( "- 塗り分ける図形群の外周や頂点に位置する図形やの個数が少ないか" );
-  CERR( "  色の種類数が少ないならば、外周や頂点の図形群の塗り分けを固定することで" );
-  CERR( "  一廻り小さい図形群に対する数え上げとの関係式を導出し、" );
-  CERR( "  サイズに関する動的計画法" );
-}
-
-AC( CountingColouringComponent )
-{
-  CERR( "連結成分への分解を無視して好きな色で塗り分け、" );
-  CERR( "同じ色が隣接していたらそこを連結すれば良いです。" );
-  CERR( "従ってただの塗り分けの数え上げV^{色数}に帰着されます。" );
-}
-
-AC( CountingColouringDrawable )
-{
-  CERR( "描画可能性を簡単な条件に翻訳し、その条件を満たす塗り分けを" );
-  CERR( "数え上げましょう。" );
-  ASK_YES_NO( "重なりを許して図形を置く描画方法ですか？" );
-  if( reply == "y" ){
-    CALL_AC( DecisionDrawabilitySameSizeOverdrawn );
-  } else {
-    CALL_AC( DecisionDrawabilitySameSizeUnoverdrawn );
-  }
-}
-
-AC( CountingTilingPaintable )
-{
-  CERR( "塗り分けごとに図形の描画方法が一意に定まるならば、" );
-  CERR( "塗り分け方法の同値類として描画方法を数え上げをましょう。" );
-  CERR( "- 同値類の要素数が一定ならば単純な商" );
-  CERR( "- 群の作用による同一視があるならば、コーシー・フロベニウスの補題" );
-  CERR( "  https://ja.wikipedia.org/wiki/コーシー・フロベニウスの補題" );
-  CERR( "で商集合を計算しましょう。条件つきの塗り分けは" );
-  CERR( "- グリッドの部分集合のマスや辺の塗り分けは、左下から単純な2重ループ" );
-  CALL_AC( CountingColouring );
-  CERR( "を検討しましょう。" );
 }
 
 AC( CountingYoundDiagram )
@@ -4733,15 +4754,25 @@ AC( QueryDecomposition )
     CERR( "- 配列をセグメント木の要領で2羃長に分解" );
     CERR( "で小さい区間全体に帰着して解きましょう。" );
   };
-  ASK_YES_NO( "更新クエリがない場合に解けますか？" );
+  ASK_YES_NO( "区間更新クエリがありますか？" );
   if( reply == "y" ){
-    CERR( "クエリを平方分割し、" );
-    CERR( "- 分割の境目までは更新クエリを適用せずに記録して" );
-    CERR( "  更新クエリがない場合の取得クエリを計算し、" );
-    CERR( "  更新クエリがある場合とのズレを計算" );
-    CERR( "- 分割の境目では記録した更新クエリを全て適用し、記録をリセット" );
-    CERR( "で更新クエリがない場合に帰着させましょう。" );
-  };
+    ASK_YES_NO( "小さい定数Cに対し、各i成分の参照C回のうち１回は区間代入クエリになりますか？" );
+    if( reply == "y" ){
+      CERR( "配列を連長圧縮すれば、各区間はC回しか参照されないので" );
+      CERR( "全体をO(CQ log Q)で処理することが可能です。" );
+      CERR( "\\Mathematics\\SetTheory\\DirectProduct\\AffineSpace\\RunLengthEncoding" );
+    };
+  } else {
+    ASK_YES_NO( "更新クエリがない場合に解けますか？" );
+    if( reply == "y" ){
+      CERR( "クエリを平方分割し、" );
+      CERR( "- 分割の境目までは更新クエリを適用せずに記録して" );
+      CERR( "  更新クエリがない場合の取得クエリを計算し、" );
+      CERR( "  更新クエリがある場合とのズレを計算" );
+      CERR( "- 分割の境目では記録した更新クエリを全て適用し、記録をリセット" );
+      CERR( "で更新クエリがない場合に帰着させましょう。" );
+    };
+  }
 }
 
 AC( QueryArray )
@@ -5025,11 +5056,11 @@ AC( QueryArrayFinalSegmentSetFunctionApply )
 AC( QueryCounting )
 {
   ASK_NUMBER(
-             "部分列の数え上げ" ,
-             "辞書順最大／最小の部分列の長さ計算" ,
-             "最小元である成分数の数え上げ" ,
-             "多重集合の要素の数え上げ" ,
-             "操作回数の数え上げ"
+             "配列の部分列の数え上げ" ,
+             "配列の辞書順最大／最小の部分列の長さ計算" ,
+             "配列の条件を満たす成分数計算" ,
+             "配列から定まる多重集合の要素の数え上げ" ,
+             "配列への必要な操作回数の計算"
              );
   if( num == num_temp++ ){
     CERR( "配列に関する条件Pが与えられているとします。" );
@@ -5042,9 +5073,19 @@ AC( QueryCounting )
     CERR( "に他なりません。" );
     CALL_AC( QueryCountingShrinkingInterval );
   } else if( num == num_temp++ ){
-    CERR( "(最小値,その個数)を管理する可換モノイドで区間取得をし、" );
-    CERR( "最小値が最小元であれば個数部分、そうでなければ0を返しましょう。" );
-    CALL_AC( QueryArrayMagmaMonoid );
+    ASK_YES_NO( "最小元と一致する成分数計算ですか？" );
+    if( reply == "y" ){
+      CERR( "(最小値,その個数)を管理する可換モノイドで区間取得をし、" );
+      CERR( "最小値が最小元であれば個数部分、そうでなければ0を返しましょう。" );
+      CALL_AC( QueryArrayMagmaMonoid );
+    } else {
+      CERR( "- 値の種類数が少ないなら直和群を平方分割" );
+      CERR( "  \\Mathematics\\Algebra\\Monoid\\Group\\DirectSum" );
+      CERR( "  \\Mathematics\\SetTheory\\DirectProduct\\AffineSpace\\SquareDecomposition" );
+      CERR( "- 一点代入更新が毎回行われるなら連長圧縮" );
+      CERR( "  \\Mathematics\\SetTheory\\DirectProduct\\AffineSpace\\RunlengthEncoding" );
+      CERR( "を検討しましょう。" );
+    }
   } else if( num == num_temp++ ){
     CERR( "配列を多重集合へ送る写像fが与えられているとします。" );
     CERR( "区間I[q] subset [0,N)がクエリごとに与えられ、長さNの配列Aの" );
@@ -5160,17 +5201,43 @@ AC( QueryThreeAryFunction )
 
 AC( QueryTwoAryFunction )
 {
-  CERR( "区間取得を" );
-  CERR( "- 始切片取得の差で表示" );
-  CERR( "- 中間で分割してマージ" );
-  CERR( "で代数構造に翻訳し、" );
-  CERR( "- 可換群に値を持つ配列の範囲取得は累積積" );
-  CERR( "  \\Mathematics\\SetTheory\\DirectProduct\\AfineSpace\\CumulativeProduct" );
-  CERR( "- 片側差分がO(1)で計算できる2変数関数の計算はMoのアルゴリズム" );
-  CERR( "  \\Mathematics\\SetTheory\\DirectProduct\\AfineSpace\\SqrtDecomposition\\Mo" );
-  CERR( "- 区間内の隣接関係に従って決まる値の取得は区間内部、頂点に" );
-  CERR( "  分割し、それぞれを前計算＋データ構造で高速化" );
-  CERR( "を検討しましょう。それ以外にも範囲更新可能なデータ構造も検討しましょう。" );
+  ASK_NUMBER(
+             "区間内の隣接関係に従って決まる値の取得" ,
+             "区間に制限した関数の逆像の最大／最小値取得" ,
+             "その他の区間取得"
+             );
+  if( num == num_temp++ ){
+    CERR( "区間内部、頂点に分割し、それぞれを前計算＋データ構造で高速化しましょう。" );
+  } else if( num == num_temp++ ){
+    CERR( "関数f:[0,N)->Cと区間[l,r]を考えます。" );
+    ASK_NUMBER(
+               "(l,r,c)に対するf^{-1}(c) cap [l,r]の最大／最小値要素取得" ,
+               "(l,r)に対するf^{-1}(c) cap [l,r]の最大／最小要素のcをわたる最小／最大値取得" ,
+               );
+    CERR( "f_inv[c] = f^{-1}(c)をソートした配列" );
+    CERR( "というスタックの配列f_invをO(N)で前計算します。" );
+    if( num == num_temp++ ){
+      CERR( "クエリごとにf_inv[c]を二分探索しましょう。" );
+    } else if( num == num_temp++ ){
+      CERR( "最小要素の最大値取得は添字を反転して最大要素の最小値取得に帰着させます。" );
+      CERR( "s(l,r) = (max(f^{-1}(c) cap [i,r] cup {-1}))_{c in C}" );
+      CERR( "g(l,r) = min s(l,r)" );
+      CERR( "と置き、l=r=0から初めて" );
+      CERR( "- r<N-1かつg(r) = -1を満たす限りr+=1とし" );
+      CERR( "- l<rかつg(r)>-1を満たす限りl+=1とする" );
+      CERR( "尺取り法でs(l,r)とその最小値を差分計算しましょう。" );
+    }
+  } else if( num == num_temp++ ){
+    CERR( "区間取得を" );
+    CERR( "- 始切片取得の差で表示" );
+    CERR( "- 中間で分割してマージ" );
+    CERR( "で代数構造に翻訳します。" );
+    CERR( "- 可換群に値を持つ配列の範囲取得は累積積" );
+    CERR( "  \\Mathematics\\SetTheory\\DirectProduct\\AfineSpace\\CumulativeProduct" );
+    CERR( "- 片側差分がO(1)で計算できる2変数関数の計算はMoのアルゴリズム" );
+    CERR( "  \\Mathematics\\SetTheory\\DirectProduct\\AfineSpace\\SqrtDecomposition\\Mo" );
+    CERR( "を検討しましょう。それ以外にも範囲更新可能なデータ構造も検討しましょう。" );
+  }
 }
 
 AC( QueryRectangleFunction )
@@ -6113,10 +6180,10 @@ AC( DecisionPresentability )
       CERR( "- BNFを直接用いた再帰で構文解析をして" );
       CERR( "  「第iノードまでで打ち切った時に表現できるもの全体の集合dp[i]」" );
       CERR( "  を管理するiに関する木DP" );
+    } else if( num == num_temp++ ){
+      CERR( "- 2項を選んで適用させた結果得られる数／文字列の再帰的な全探策" );
+      CERR( "- 特定の1項を移項し、残りの項で右辺を構築可能か判定する次元削減" );
     }
-  } else if( num == num_temp++ ){
-    CERR( "- 2項を選んで適用させた結果得られる数／文字列の再帰的な全探策" );
-    CERR( "- 特定の1項を移項し、残りの項で右辺を構築可能か判定する次元削減" );
   }
   CERR( "を検討しましょう。" );
   CALL_AC( MinimisationExpression );
@@ -6553,7 +6620,6 @@ AC( ConstructionTiling )
 
 AC( Deduction )
 {
-  ASK_YES_NO( "[1,N]の部分列を質問しますか？" );
   CERR( "- 何らかの順序における極大元に触れる聞き方" );
   CERR( "- なるべく多くの数値に依存する情報に触れる聞き方" );
   CERR( "- N^2個の数値に対するO(N)回の質問では対角線に触れる聞き方" );
@@ -6561,13 +6627,20 @@ AC( Deduction )
   CERR( "  - 単調関数の最大／最小化問題や零点探索なら二分探索" );
   CERR( "  - 凸関数の最大／最小化問題なら三分探索" );
   CERR( "  - 順序集合の最大／最小要素計算ならトーナメントや勝ち抜き戦" );
+  CERR( "を検討しましょう。" );
+  ASK_YES_NO( "[1,N]の部分列を質問しますか？" );
   if( reply == "y" ){
     CERR( "- [1,N]上の同値関係とそれに関する条件が与えられる問題ならば、" );
     CERR( "  - １つの同値類から部分列を選択" );
     CERR( "  - 代表系から部分列を選択" );
     CERR( "- 質問への回答が部分列の摂動に対しあまり変化しないならば、" );
     CERR( "  部分列の１成分のみを取り替えて差分計算" );
+    CERR( "を検討しましょう。" );
   }
-  CERR( "を検討しましょう。" );
+  ASK_YES_NO( "二部グラフの頂点を移動している点の位置を特定をしますか？" );
+  if( reply == "y" ){
+    CERR( "二部グラフを2彩色することで、頂点の位置の色がターン数の偶奇で" );
+    CERR( "確定するようにしましょう。" );
+  }
 }
 
