@@ -2075,12 +2075,19 @@ AC( SingleKnapsackSingleChoice )
 {
   CERR( "i選択目の項目のコスト上限（存在しない場合∞）をC_iと置きます。" );
   ASK_NUMBER(
+             "コストがない問題" ,
              "コストが1である問題" ,
-             "コストが1とは限らない問題" ,
-             "コストがない問題"
+             "コストが1とは限らないがコストか価値の種類の少ない問題" ,
+             "一般の問題"
              );
   if( num == num_temp++ ){
+    CALL_AC( SingleKnapsackCostfree );
+  } else if( num == num_temp++ ){
     CALL_AC( SingleKnapsackCostOne );
+  } else if( num == num_temp++ ){
+    CERR( "コストの種類が少ない場合はコスト別に価値の大きい順にソートし、" );
+    CERR( "価値の種類が少ない場合は価値別にコストの小さい順にソートし、" );
+    CERR( "それぞれ始切片を選択する場合のみ考えれば十分です。" );
   } else if( num == num_temp++ ){
     CERR( "最大流はコストがない場合にしか適用できないことに注意してください。" );
     ASK_YES_NO( "C_iはiに依存しない値ですか？" );
@@ -2092,8 +2099,6 @@ AC( SingleKnapsackSingleChoice )
       CALL_AC( MultiKnapsackCostBoundSetting );
       CALL_AC( MultipleKnapsackSingleItem );
     }
-  } else {
-    CALL_AC( SingleKnapsackCostfree );
   }
 }
 
