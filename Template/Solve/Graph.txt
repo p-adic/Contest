@@ -1,5 +1,5 @@
   CIN( int , N , M );
-   CIN_A( T2<int> , 0 , M , UV ); --UV;
+  CIN_A( T2<int> , 0 , M , UV ); --UV;
   // vector<T2<int>> UV( M );
   // Map<T2<int>,int> UV_inv{};
   vector<vector<int>> e( N );
@@ -49,26 +49,25 @@
 
   // /* 素集合データ構造 O(V+Eα(V)) */
   // /* Geometry/Graph/Algorithm/UnionFindForest/ */
+  // /* 各連結成分のサイズを動的に求める */
   // UnionFindForest uff{ N };
-  // // vector<int> merge( N , 1 ); // 各連結成分のサイズを根の添え字に格納
-  // // ll merge2 = N; // 連結成分サイズの2乗和を管理
+  // vector<int> merge( N , 1 ); // 各連結成分のサイズを根の添え字に格納
+  // ll merge2 = N; // 連結成分サイズの2乗和を管理
+  // FOR( m , 0 , M ){
+  //   auto& [i,j] = UV[m];
+  //   auto ri = uff.RootOfNode( i ) , rj = uff.RootOfNode( j );
+  //   if( ri != rj ){
+  //     int wi = merge[ri] , wj = merge[rj];
+  //     uff.Graft( ri , rj );
+  //     merge[ri] = merge[rj] = wi + wj;
+  //     merge2 += 2 * ll( wi ) * wj;
+  //   }
+  // }
+  // /* 各連結成分を求める（これ単体なら幅優先探索で良い） */
   // // AbstractUnionFindForest uff{ graph , AdditiveGroup<int>() };
-  // // // vector<int> merge( N );
-  // // // FOR( i , 0 , N ){
-  // // //   auto ri = uff.RootOfNode( i );
-  // // //   merge[ri]++;
-  // // // }
-  // // // ll merge2 = 0;
-  // // // FOR( i , 0 , N ){
-  // // //   merge2 += ll( merge[ri] ) * merge[ri];
-  // // // }
-  // // FOR( m , 0 , M ){
-  // //   auto& [i,j] = UV[m];
-  // //   auto ri = uff.RootOfNode( i ) , rj = uff.RootOfNode( j );
-  // //   if( ri != rj ){
-  // //     int wi = merge[ri] , wj = merge[rj];
-  // //     uff.Graft( ri , rj );
-  // //     merge[ri] = merge[rj] = wi + wj;
-  // //     merge2 += 2 * ll( wi ) * wj;
-  // //   }
-  // // }
+  // vector<int> root( N ); // 各連結成分の根を格納
+  // vector root_inv( N , vector<int>() ); // 根ごとに各連結成分をソート済みで格納
+  // FOR( i , 0 , N ){
+  //   root_inv[root[i] = uff.RootOfNode( i )] = i;
+  // }
+

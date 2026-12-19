@@ -68,14 +68,28 @@
 
   // /* 素集合データ構造 O(V+Eα(V)) */
   // /* Geometry/Graph/Algorithm/UnionFindForest/ */
+  // /* 重さに制限付きで各連結成分を求める */
+  // /* O(N+Mα(N)) */
+  // auto edge = [&]( const int& i ){
+  //   vector<int> a{};
+  //   RUN( e[i] , [j,w] ){
+  //     if( w <= ){ // 重さで辺を制限する
+  //       a <<= j;
+  //     }
+  //   }
+  //   return a;
+  // };
+  // Graph graph{ N , edge };
+  // AbstractUnionFindForest uff{ graph , AdditiveGroup<int>() };
+  // vector<int> root( N ); // 各連結成分の根を格納
+  // vector root_inv( N , vector<int>() ); // 根ごとに各連結成分をソート済みで格納
+  // FOR( i , 0 , N ){
+  //   root_inv[root[i] = uff.RootOfNode( i )] = i;
+  // }
+  // /* クエリ(w,i)に対し、重さw以下の辺を追加した場合のiの連結成分サイズを求める */
+  // /* オフラインでO(N+M(log(M)+α(N))+Q log(Q)) */
   // UnionFindForest uff{ N };
   // vector<int> merge( N , 1 ); // 各連結成分のサイズを根の添え字に格納
-  // AbstractUnionFindForest uff{ graph , AdditiveGroup<int>() };
-  // // vector<int> merge( N );
-  // // FOR( i , 0 , N ){
-  // //   auto ri = uff.RootOfNode( i );
-  // //   merge[ri]++;
-  // // }
   // auto [index,index_inv] = IndexSort( weight_enum );
   // vector<Tuple<int,int,int>> query( Q );
   // FOR( q , 0 , Q ){
